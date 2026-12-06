@@ -3,6 +3,7 @@
 using namespace std;
 int Wallet::nbwallets = 0;
 
+
 Wallet::Wallet(int id, string titulaire, double solde, string divise) :id(++nbwallets),divise(divise)
 { 
  this->titulaire = titulaire;
@@ -16,11 +17,10 @@ Wallet::~Wallet()
 
 void Wallet::consulter()  const
 {
-	cout << "ID" << this->id << endl;
-	cout << "ID" << this->id << endl;
-	cout << "Titulaire" << this->titulaire << endl;
-	cout << "Solde" << this->solde << endl;
-	cout << "Devise" << this->divise << endl;
+	cout << "ID:" << this->id << endl;
+	cout << "Titulaire:" << this->solde << endl;
+	cout << "Devise:" << this->divise << endl;
+	
 }
 
 double Wallet::deposer(double montant)
@@ -39,4 +39,14 @@ double Wallet::retirer(double montant)
 		this->solde -= montant;
 	}
 	return this->solde;
+}
+
+bool Wallet::operator==(const Wallet& R) const
+{
+return this->divise==R.divise;
+}
+
+int Wallet::nombreportefeuilles( int portefeuilles) const
+{
+	return  portefeuilles=nbwallets;
 }

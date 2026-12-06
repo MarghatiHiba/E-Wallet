@@ -2,10 +2,52 @@
 //
 
 #include <iostream>
+#include"Wallet.h"
+#include"StandardWallet.h"
+#include"PremiumWallet.h"
+#include"BusinessWallet.h"
+#include"PremiumBusinessWallet.h"
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    
+    StandardWallet C(1, "nada", 10000, "DIRHAM");
+    PremiumWallet C2(2, "sami", 290000, "DIRHAM");
+    BusinessWallet* C3 = new BusinessWallet(3, "SARA", 300000, "EURO","DAMAN");
+     PremiumBusinessWallet* C4 = new PremiumBusinessWallet(4, "AYA", 200000, "EURO", "RITAGE");
+     C.deposer(500);
+     cout << endl;
+     C2.deposer(1000);
+     cout << endl;
+     C.retirer(200);
+     cout << endl;
+     C2.retirer(500);
+     cout << endl;
+     C.payer(300);
+     cout << endl;
+     C2.payer(400);
+     cout << endl;
+     C.payer(200, "Ali");
+     cout << endl;
+     C2.payer(300, "Sara");
+     cout << endl;
+     C.transferer(100, C2);
+     cout << endl;
+     C3->payerFacture(1000, "ONEE");
+     cout << endl;
+     C4->payerFacture(2000, "IAM");
+     Wallet* tab[4] = { &C, &C2, C3, C4 };
+     for (int i = 0; i < 4; i++)
+     {
+         tab[i]->consulter();
+         tab[i]->afficherType();
+         cout << endl;
+     }
+     int n = tab[4]->nombreportefeuilles(n);
+	 cout << "Nombre de wallets: " <<n << endl;
+     delete C3;
+     delete C4;
+
 }
 
 // Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage

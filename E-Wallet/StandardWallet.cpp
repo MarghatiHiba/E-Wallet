@@ -22,15 +22,16 @@ void StandardWallet::afficherType() const
 {
     cout << "Wallet Standard" << endl;
 }
-
-double StandardWallet::payer(double montant)
+bool StandardWallet::payer(double montant)
 {
-	return retirer(montant + calculerfrais(montant));
+	if (montant <= 0)
+		return false;
+	return retirer(montant + calculerfrais(montant))>0;
 }
 
-double StandardWallet::payer(double montant, string beneficiaire)
+bool StandardWallet::payer(double montant, string beneficiaire)
 {
-	cout << "BENIFICAIRE" << beneficiaire << endl;
+	cout << "BENIFICAIRE:" << beneficiaire << endl;
 	return payer(montant);
 }
 
@@ -38,11 +39,18 @@ bool StandardWallet::transferer(double montant, Wallet& destination)
 {
 	if (this != &destination)
 	{
-		if (this->retirer(montant + calculerfrais(montant)) > 0)
-		{
-			destination.deposer(montant);
-			return true;
-		}
-		return false;
+		if (operator==(destination)) {
+			if (this->retirer(montant + calculerfrais(montant)) > 0)
+			{
+				destination.deposer(montant);
+				return true;
+			}
+	    }
 	}
+		return false;
+}
+
+bool StandardWallet::operator==(const Wallet& R) const
+{
+	return Wallet::operator==(R);
 }

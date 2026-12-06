@@ -1,8 +1,8 @@
 #include "PremiumWallet.h"
 
-PremiumWallet::PremiumWallet(int id, string titulaire, double solde, string divise,double cash) :StandardWallet(id, titulaire, solde, divise)
+PremiumWallet::PremiumWallet(int id, string titulaire, double solde, string divise):StandardWallet(id, titulaire, solde, divise)
 {
-	this->cashbackCumule = cash;
+	this->cashbackCumule = 0;
 }
 
 PremiumWallet::~PremiumWallet()
@@ -11,13 +11,13 @@ PremiumWallet::~PremiumWallet()
 
 double PremiumWallet::calculerfrais(double montant)
 {
-	return montant * 0.05;
+	return montant * 0.005;
 }
 
 void PremiumWallet::consulter() const
 {
 	StandardWallet::consulter();
-	cout << "Cashback cumule: " << this->cashbackCumule << endl;
+	
 }
 
 void PremiumWallet::afficherType() const
@@ -25,18 +25,26 @@ void PremiumWallet::afficherType() const
 	cout << "Wallet Premium" << endl;
 }
 
-double PremiumWallet::payer(double montant)
+bool PremiumWallet::payer(double montant)
 {
-	return StandardWallet::payer(montant);
+	if (StandardWallet::payer(montant)) {
+		this->cashbackCumule += montant * 0.01;
+		return true;
+	}
+	return false;
+}
+ void PremiumWallet::utiliserCashback() 
+{
+	 StandardWallet::deposer(this->cashbackCumule);
+	 this->cashbackCumule = 0;
 }
 
-double PremiumWallet::utiliserCashback() const
+bool PremiumWallet::payer(double montant, string beneficiaire)
 {
-	return this->cashbackCumule*0.01;
-}
-
-double PremiumWallet::payer(double montant, string beneficiaire)
-{
-	cout << "BENIFICAIRE" << beneficiaire << endl;
-	return payer(montant);
+	if (StandardWallet::payer(montant,beneficiaire)) {
+		this->cashbackCumule += montant * 0.01;
+		return true;
+	}
+	return false;
+	
 }

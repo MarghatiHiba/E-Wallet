@@ -6,12 +6,13 @@ class StandardWallet :
 public:
      StandardWallet(int id, string titulaire, double solde, string divise);
     ~StandardWallet();
-	double calculerfrais(double montant) override;
+	virtual double calculerfrais(double montant) override;
 	void consulter()  const override;
-    void afficherType()const override;
-    virtual double payer(double montant);
-    virtual double payer(double, string);
-	bool transferer(double montant, Wallet& destination);
+    virtual void afficherType()const override;
+    virtual bool payer(double montant);
+    virtual bool payer(double, string);
+	 virtual bool transferer(double montant, Wallet& destination);
+	 virtual bool operator==(const Wallet& R) const override;
 
 
 

@@ -18,5 +18,7 @@ public:
 	double retirer(double montant);
 	virtual void  afficherType() const = 0;
 	virtual double calculerfrais(double)=0;
+	virtual bool operator==(const Wallet & R) const;
+	int nombreportefeuilles( int) const;
 };
 
